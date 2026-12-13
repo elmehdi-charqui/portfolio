@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "mehdi-portfolio",
+      "name": "elmehdi-portfolio",
       "dependencies": {
         "gsap": "^3.13.0",
         "three": "^0.180.0",

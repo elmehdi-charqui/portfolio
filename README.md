@@ -1,6 +1,6 @@
-# Mehdi Charqui — Portfolio
+# Elmehdi Charqui — Portfolio
 
-Portfolio one-page pour **Mehdi Charqui**, développeur web fullstack.  
+Portfolio one-page pour **Elmehdi Charqui**, développeur web fullstack.  
 Thème rock / metal avec scène Three.js (amp 3D, particules) et animations GSAP.
 
 ## Stack
