@@ -14,9 +14,9 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <canvas id="webgl" aria-hidden="true"></canvas>
     <div class="noise" aria-hidden="true"></div>
     <div class="stage-wash" aria-hidden="true"></div>
 
@@ -35,6 +35,7 @@
       <nav id="site-nav" class="site-nav">
         <a href="#about">À propos</a>
         <a href="#stack">Stack</a>
+        <a href="#projects">Projets</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -62,26 +63,7 @@
             >
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="amp-grille">
-            <div class="amp-face">
-              <span class="amp-brand">CHARQUI</span>
-              <div class="eq">
-                <i style="--h: 35%"></i>
-                <i style="--h: 70%"></i>
-                <i style="--h: 45%"></i>
-                <i style="--h: 90%"></i>
-                <i style="--h: 55%"></i>
-                <i style="--h: 80%"></i>
-                <i style="--h: 40%"></i>
-                <i style="--h: 65%"></i>
-              </div>
-              <div class="amp-knobs">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="hero-visual" aria-hidden="true"></div>
       </section>
 
       <section id="about" class="section about">
@@ -103,18 +85,54 @@
           <h2>La stack</h2>
         </div>
         <ul class="stack-list">
-          <li><span>PHP</span><em>Laravel</em></li>
-          <li><span>Python</span><em>Flask</em></li>
-          <li><span>Front</span><em>HTML · CSS · Bootstrap</em></li>
-          <li><span>Data</span><em>MySQL · MongoDB</em></li>
-          <li><span>Ops</span><em>Docker · Bash</em></li>
-          <li><span>Collab</span><em>Git · GitHub · GitLab · Jira</em></li>
+          <li>
+            <span>Backend</span
+            ><em>PHP · Laravel · Python · Flask · Node.js</em>
+          </li>
+          <li>
+            <span>Frontend</span><em>HTML · CSS · Bootstrap · JavaScript</em>
+          </li>
+          <li><span>Database</span><em>MySQL · MongoDB</em></li>
+          <li>
+            <span>Tools</span
+            ><em>Docker · Bash · Git · GitHub · GitLab · Jira</em>
+          </li>
+        </ul>
+      </section>
+
+      <section id="projects" class="section projects">
+        <div class="section-head">
+          <p class="section-label">03 — Sur scène</p>
+          <h2>Projets</h2>
+        </div>
+        <ul class="project-list">
+          <li>
+            <p class="project-index">01</p>
+            <div class="project-body">
+              <h3>Qualité de l’air</h3>
+              <p>
+                Plateforme web d’aide à la décision et de supervision de la
+                qualité de l’air et des émissions atmosphériques.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="project-index">02</p>
+            <div class="project-body">
+              <h3>Char9i Pics</h3>
+              <p>
+                Une plateforme moderne de photographie permettant de découvrir
+                et d’explorer une collection de photos à travers une interface
+                élégante, intuitive et entièrement responsive.
+              </p>
+            </div>
+          </li>
         </ul>
       </section>
 
       <section id="contact" class="section contact">
         <div class="section-head">
-          <p class="section-label">03 — Scène ouverte</p>
+          <p class="section-label">04 — Scène ouverte</p>
           <h2>Contact</h2>
         </div>
         <p class="contact-lead">
@@ -143,6 +161,6 @@
       <a href="#top">Retour en haut</a>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
