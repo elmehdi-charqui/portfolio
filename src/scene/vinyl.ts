@@ -1,11 +1,31 @@
 import * as THREE from "three";
 
 const CRIMSON = 0xc4282b;
-const AMBER = 0xd97706;
-const CHARCOAL = 0x151310;
 const VINYL = 0x0c0b0a;
 const LABEL = 0x1a1210;
 const GROOVE = 0x1e1a17;
+
+// Same 64×64 shapes as public/logo.svg
+const LOGO_PATHS = [
+  "M1 1h62v62H1zM5 5v54h54V5z",
+  "M12 46V18h5l5 12 5-12h5v28h-5V29l-3.5 9h-3L17 29v17z",
+  "M52 18H38q-3 0-3 3v22q0 3 3 3h14v-5H40V23h12z",
+];
+
+function createLogoTexture(): THREE.CanvasTexture {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  ctx.scale(size / 64, size / 64);
+  ctx.fillStyle = "#c4282b";
+  LOGO_PATHS.forEach((d) => ctx.fill(new Path2D(d), "evenodd"));
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
 
 export type VinylHandle = {
   group: THREE.Group;
@@ -92,33 +112,24 @@ export function createVinyl(simplified = false): VinylHandle {
   ring.position.y = 0.026;
   spinner.add(ring);
 
-  // Spindle hole
-  const holeGeo = track(new THREE.CylinderGeometry(0.045, 0.045, 0.05, 16));
-  const holeMat = track(
+  // MC logo printed on the label (side must stay under ~0.36 to fit inside the ring)
+  const logoTex = createLogoTexture();
+  const logoGeo = track(new THREE.PlaneGeometry(0.34, 0.34));
+  const logoMat = track(
     new THREE.MeshStandardMaterial({
-      color: CHARCOAL,
-      metalness: 0.2,
-      roughness: 0.8,
-    })
-  );
-  const hole = new THREE.Mesh(holeGeo, holeMat);
-  hole.position.y = 0.005;
-  spinner.add(hole);
-
-  // Label stripe (decorative mark)
-  const stripeGeo = track(new THREE.BoxGeometry(0.22, 0.008, 0.05));
-  const stripeMat = track(
-    new THREE.MeshStandardMaterial({
-      color: AMBER,
-      emissive: AMBER,
-      emissiveIntensity: 0.4,
+      map: logoTex,
+      emissive: CRIMSON,
+      emissiveMap: logoTex,
+      emissiveIntensity: 0.6,
+      transparent: true,
       metalness: 0.3,
       roughness: 0.4,
     })
   );
-  const stripe = new THREE.Mesh(stripeGeo, stripeMat);
-  stripe.position.set(0, 0.028, 0.12);
-  spinner.add(stripe);
+  const logo = new THREE.Mesh(logoGeo, logoMat);
+  logo.rotation.x = -Math.PI / 2;
+  logo.position.y = 0.027;
+  spinner.add(logo);
 
   // Soft under-glow (stays with outer group so it doesn't spin oddly)
   const glowGeo = track(new THREE.CircleGeometry(1.05, segments));
@@ -147,13 +158,15 @@ export function createVinyl(simplified = false): VinylHandle {
     spinner.rotation.y = time * spin;
 
     const pulse = 0.5 + 0.5 * Math.sin(time * 2.2);
-    labelMat.emissiveIntensity = 0.08 + eqIntensity * 0.18 * pulse;
+    labelMat.emissiveIntensity = 0.03 + eqIntensity * 0.06 * pulse;
+    logoMat.emissiveIntensity = 0.9 + eqIntensity * 0.4 * pulse;
     ringMat.emissiveIntensity = 0.25 + eqIntensity * 0.35 * pulse;
     glowMat.opacity = 0.06 + eqIntensity * 0.12;
   };
 
   const dispose = () => {
     disposables.forEach((d) => d.dispose());
+    logoTex.dispose();
   };
 
   return { group, setEqIntensity, update, dispose };

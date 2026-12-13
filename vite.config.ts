@@ -10,5 +10,13 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    headers: {
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+    },
+  },
+  preview: {
+    headers: {
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+    },
   },
 });

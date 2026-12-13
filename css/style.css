@@ -120,13 +120,13 @@ main,
 }
 
 .logo {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  color: var(--ink);
-  border: 2px solid var(--crimson);
-  padding: 0.35rem 0.55rem 0.2rem;
+  display: block;
+  line-height: 0;
+}
+
+.logo img {
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
 .site-nav {
