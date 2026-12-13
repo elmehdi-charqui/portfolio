@@ -1,21 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
-      content="Mehdi Charqui — Développeur web fullstack. Laravel, Flask, Docker et plus."
+      content="Mehdi Charqui — Fullstack web developer. Laravel, Flask, Docker, and more."
     />
-    <title>Mehdi Charqui — Développeur Fullstack</title>
+    <title>Mehdi Charqui — Fullstack Developer</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f4f4f2;
+        color: #161412;
+        font-family: "Barlow", system-ui, sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="alternate" hreflang="en" href="/index.html" />
+    <link rel="alternate" hreflang="fr" href="/fr/index.html" />
+    <link rel="alternate" hreflang="x-default" href="/index.html" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <canvas id="webgl" aria-hidden="true"></canvas>
@@ -23,13 +47,13 @@
     <div class="stage-wash" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="logo" href="#top" aria-label="Mehdi Charqui — accueil">
+      <a class="logo" href="#top" aria-label="Mehdi Charqui — home">
         <img src="/logo.svg" alt="MC" width="44" height="44" />
       </a>
       <button
         class="nav-toggle"
         type="button"
-        aria-label="Ouvrir le menu"
+        aria-label="Open menu"
         aria-expanded="false"
         aria-controls="site-nav"
       >
@@ -37,27 +61,32 @@
         <span></span>
       </button>
       <nav id="site-nav" class="site-nav">
-        <a href="#about">À propos</a>
+        <a href="#about">About</a>
         <a href="#stack">Stack</a>
-        <a href="#projects">Projets</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
+      </nav>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/" hreflang="en" aria-current="true" lang="en">EN</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a href="/fr/" hreflang="fr" lang="fr">FR</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero">
         <div class="hero-copy">
-          <p class="hero-tag">Développeur web fullstack</p>
+          <p class="hero-tag">Fullstack web developer</p>
           <h1 class="hero-name">
             <span class="line">Mehdi</span>
             <span class="line accent">Charqui</span>
           </h1>
           <p class="hero-lead">
-            Code brut, stack solide — du backend Laravel &amp; Flask aux
-            bases de données et au déploiement Docker.
+            Raw code, solid stack — from Laravel &amp; Flask backends to
+            databases and Docker deployment.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Me contacter</a>
+            <a class="btn btn-primary" href="#contact">Contact me</a>
             <a
               class="btn btn-ghost"
               href="https://github.com/elmehdi-charqui"
@@ -72,21 +101,21 @@
 
       <section id="about" class="section about">
         <div class="section-head">
-          <p class="section-label">01 — Profil</p>
-          <h2>Du terminal à la prod</h2>
+          <p class="section-label">01 — Profile</p>
+          <h2>From terminal to production</h2>
         </div>
         <p class="about-text">
-          Je construis des applications web de bout en bout : APIs robustes,
-          interfaces claires, pipelines Git et conteneurs Docker. Mon terrain
-          de jeu, c’est le fullstack — PHP Laravel, Python Flask, SQL et NoSQL —
-          avec la discipline d’un workflow GitHub / GitLab et Jira.
+          I build end-to-end web applications: robust APIs, clear interfaces,
+          Git pipelines, and Docker containers. My playground is fullstack —
+          PHP Laravel, Python Flask, SQL and NoSQL — with the discipline of a
+          GitHub / GitLab and Jira workflow.
         </p>
       </section>
 
       <section id="stack" class="section stack">
         <div class="section-head">
-          <p class="section-label">02 — Setlist technique</p>
-          <h2>La stack</h2>
+          <p class="section-label">02 — Technical setlist</p>
+          <h2>The stack</h2>
         </div>
         <ul class="stack-list">
           <li class="stack-group">
@@ -267,17 +296,17 @@
 
       <section id="projects" class="section projects">
         <div class="section-head">
-          <p class="section-label">03 — Sur scène</p>
-          <h2>Projets</h2>
+          <p class="section-label">03 — On stage</p>
+          <h2>Projects</h2>
         </div>
         <ul class="project-list">
           <li>
             <p class="project-index">01</p>
             <div class="project-body">
-              <h3>Qualité de l’air</h3>
+              <h3>Air quality</h3>
               <p>
-                Plateforme web d’aide à la décision et de supervision de la
-                qualité de l’air et des émissions atmosphériques.
+                Web platform for decision support and monitoring of air quality
+                and atmospheric emissions.
               </p>
             </div>
           </li>
@@ -286,9 +315,9 @@
             <div class="project-body">
               <h3>Char9i Pics</h3>
               <p>
-                Une plateforme moderne de photographie permettant de découvrir
-                et d’explorer une collection de photos à travers une interface
-                élégante, intuitive et entièrement responsive.
+                A modern photography platform to discover and explore a photo
+                collection through an elegant, intuitive, fully responsive
+                interface.
               </p>
             </div>
           </li>
@@ -297,11 +326,11 @@
 
       <section id="contact" class="section contact">
         <div class="section-head">
-          <p class="section-label">04 — Scène ouverte</p>
+          <p class="section-label">04 — Open stage</p>
           <h2>Contact</h2>
         </div>
         <p class="contact-lead">
-          Un projet, une collab, une question — écris-moi ou check mon GitHub.
+          A project, a collab, a question — email me or check my GitHub.
         </p>
         <div class="contact-links">
           <a class="contact-item" href="mailto:elmehdicharqui@gmail.com">
@@ -309,7 +338,7 @@
             <span class="contact-value">elmehdicharqui@gmail.com</span>
           </a>
           <a class="contact-item" href="tel:+212684984332">
-            <span class="contact-kind">Téléphone</span>
+            <span class="contact-kind">Phone</span>
             <span class="contact-value">+212 6 84 98 43 32</span>
           </a>
           <a
@@ -327,7 +356,7 @@
 
     <footer class="site-footer">
       <p>© <span id="year"></span> Mehdi Charqui</p>
-      <a href="#top">Retour en haut</a>
+      <a href="#top">Back to top</a>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

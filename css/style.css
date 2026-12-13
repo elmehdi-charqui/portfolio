@@ -149,6 +149,35 @@ main,
   color: var(--ink);
 }
 
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.lang-switch a {
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+  color: var(--ink);
+}
+
+.lang-switch a[aria-current="true"] {
+  color: var(--accent);
+}
+
+.lang-sep {
+  color: var(--line);
+  user-select: none;
+}
+
 .nav-toggle {
   display: none;
   width: 2.5rem;

@@ -44,17 +44,19 @@ export function initScrollAnims({ world, reducedMotion }: ScrollAnimOptions) {
   }
 
   const heroItems = gsap.utils.toArray<HTMLElement>(".hero-copy > *");
-  gsap.set(heroItems, { opacity: 0, y: 28 });
 
-  gsap
-    .timeline({ defaults: { ease: "power3.out" } })
-    .to(heroItems, {
+  gsap.fromTo(
+    heroItems,
+    { opacity: 0, y: 28 },
+    {
       opacity: 1,
       y: 0,
       duration: 0.85,
       stagger: 0.12,
       delay: 0.15,
-    });
+      ease: "power3.out",
+    }
+  );
 
   const revealSelectors = [
     ".section-head",

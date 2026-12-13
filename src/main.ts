@@ -1,4 +1,3 @@
-import "../css/style.css";
 import { World } from "./scene/World";
 import { initScrollAnims } from "./anim/scroll";
 
