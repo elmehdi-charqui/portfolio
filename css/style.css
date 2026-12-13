@@ -323,37 +323,53 @@ main,
   color: var(--steel);
 }
 
-/* Stack — setlist, not cards */
+/* Stack — setlist rows with logo + name */
 .stack-list {
   display: grid;
   gap: 0;
   border-top: 1px solid var(--line);
 }
 
-.stack-list li {
+.stack-group {
   display: grid;
   grid-template-columns: minmax(5rem, 8rem) 1fr;
   gap: 1rem;
-  align-items: baseline;
-  padding: 1.15rem 0;
+  align-items: start;
+  padding: 1.25rem 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-cond);
 }
 
-.stack-list span {
+.stack-group > span {
   font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--crimson);
+  padding-top: 0.35rem;
 }
 
-.stack-list em {
-  font-style: normal;
-  font-weight: 500;
-  font-size: 1.25rem;
-  letter-spacing: 0.06em;
+.stack-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.15rem;
+}
+
+.stack-techs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
   color: var(--ink);
+}
+
+.stack-techs img {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 /* Projects — setlist rows, not cards */
@@ -469,7 +485,7 @@ main,
 .hero-copy > *,
 .section-head,
 .about-text,
-.stack-list li,
+.stack-group,
 .project-list li,
 .contact-lead,
 .contact-item {
@@ -484,7 +500,7 @@ main,
   .hero-copy > *,
   .section-head,
   .about-text,
-  .stack-list li,
+  .stack-group,
   .project-list li,
   .contact-lead,
   .contact-item {
@@ -539,11 +555,15 @@ main,
     border-bottom: 1px solid var(--line);
   }
 
-  .stack-list li,
+  .stack-group,
   .project-list li,
   .contact-item {
     grid-template-columns: 1fr;
     gap: 0.25rem;
+  }
+
+  .stack-group > span {
+    padding-top: 0;
   }
 
   .hero-name {

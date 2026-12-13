@@ -59,7 +59,7 @@ export function initScrollAnims({ world, reducedMotion }: ScrollAnimOptions) {
   const revealSelectors = [
     ".section-head",
     ".about-text",
-    ".stack-list li",
+    ".stack-group",
     ".project-list li",
     ".contact-lead",
     ".contact-item",
