@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mehdi Charqui — Développeur web fullstack. Laravel, Flask, Docker et plus."
+    />
+    <title>Mehdi Charqui — Développeur Fullstack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="stage-wash" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="logo" href="#top">MC</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="#about">À propos</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="hero-tag">Développeur web fullstack</p>
+          <h1 class="hero-name">
+            <span class="line">Mehdi</span>
+            <span class="line accent">Charqui</span>
+          </h1>
+          <p class="hero-lead">
+            Code brut, stack solide — du backend Laravel &amp; Flask aux
+            bases de données et au déploiement Docker.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Me contacter</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/elmehdi-charqui"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="amp-grille">
+            <div class="amp-face">
+              <span class="amp-brand">CHARQUI</span>
+              <div class="eq">
+                <i style="--h: 35%"></i>
+                <i style="--h: 70%"></i>
+                <i style="--h: 45%"></i>
+                <i style="--h: 90%"></i>
+                <i style="--h: 55%"></i>
+                <i style="--h: 80%"></i>
+                <i style="--h: 40%"></i>
+                <i style="--h: 65%"></i>
+              </div>
+              <div class="amp-knobs">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section about">
+        <div class="section-head">
+          <p class="section-label">01 — Profil</p>
+          <h2>Du terminal à la prod</h2>
+        </div>
+        <p class="about-text">
+          Je construis des applications web de bout en bout : APIs robustes,
+          interfaces claires, pipelines Git et conteneurs Docker. Mon terrain
+          de jeu, c’est le fullstack — PHP Laravel, Python Flask, SQL et NoSQL —
+          avec la discipline d’un workflow GitHub / GitLab et Jira.
+        </p>
+      </section>
+
+      <section id="stack" class="section stack">
+        <div class="section-head">
+          <p class="section-label">02 — Setlist technique</p>
+          <h2>La stack</h2>
+        </div>
+        <ul class="stack-list">
+          <li><span>PHP</span><em>Laravel</em></li>
+          <li><span>Python</span><em>Flask</em></li>
+          <li><span>Front</span><em>HTML · CSS · Bootstrap</em></li>
+          <li><span>Data</span><em>MySQL · MongoDB</em></li>
+          <li><span>Ops</span><em>Docker · Bash</em></li>
+          <li><span>Collab</span><em>Git · GitHub · GitLab · Jira</em></li>
+        </ul>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="section-head">
+          <p class="section-label">03 — Scène ouverte</p>
+          <h2>Contact</h2>
+        </div>
+        <p class="contact-lead">
+          Un projet, une collab, une question — écris-moi ou check mon GitHub.
+        </p>
+        <div class="contact-links">
+          <a class="contact-item" href="mailto:elmehdicharqui@gmail.com">
+            <span class="contact-kind">Email</span>
+            <span class="contact-value">elmehdicharqui@gmail.com</span>
+          </a>
+          <a
+            class="contact-item"
+            href="https://github.com/elmehdi-charqui"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="contact-kind">GitHub</span>
+            <span class="contact-value">elmehdi-charqui</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> Mehdi Charqui</p>
+      <a href="#top">Retour en haut</a>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
